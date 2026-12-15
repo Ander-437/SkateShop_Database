@@ -1,0 +1,237 @@
+/* =====================================================
+    1) VARIABLES DE COLOR Y TIPOGRAFÍA
+    Cambia estos valores para cambiar el look de toda la tienda
+       ===================================================== */
+    :root {
+      --fondo: #0d0d0f;          /* fondo principal (casi negro) */
+      --fondo-tarjeta: #17171b;  /* fondo de cada tarjeta de producto */
+      --borde: #2a2a31;          /* color de bordes sutiles */
+      --texto: #f2f2f2;          /* color del texto principal */
+      --texto-suave: #9a9aa5;    /* texto secundario (descripciones) */
+      --acento: #c6ff00;         /* color principal (verde lima) */
+      --acento-2: #ff3d71;       /* color secundario (rosa) */
+      --radio: 14px;             /* qué tan redondeadas son las esquinas */
+    }
+
+    /* Reset básico: quita márgenes por defecto del navegador */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; } /* desplazamiento suave al hacer clic en el menú */
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* =====================================================
+       2) CABECERA (barra superior con título, menú y carrito)
+       ===================================================== */
+    header {
+      position: sticky;   /* se queda fija arriba al hacer scroll */
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 13, 15, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--acento);
+    }
+
+    .barra-superior {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--texto);
+      text-decoration: none;
+    }
+    .logo span { color: var(--acento); } /* "YOUR SHOP" en color acento */
+
+    /* Menú de navegación (los botones de categorías) */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    nav button:hover { border-color: var(--acento); color: var(--acento); }
+    nav button.activo { background: var(--acento); color: #000; border-color: var(--acento); }
+
+    /* Botón del carrito */
+    .btn-carrito {
+      background: var(--acento-2);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-carrito:hover { filter: brightness(1.15); }
+
+    /* =====================================================
+       3) PORTADA (hero)
+       ===================================================== */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 50px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(198,255,0,0.12), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(255,61,113,0.12), transparent 40%);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 7vw, 5rem); /* se adapta al tamaño de pantalla */
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .hero h1 em { font-style: normal; color: var(--acento); }
+    .hero p { color: var(--texto-suave); margin-top: 14px; font-size: 1.05rem; }
+
+    /* Buscador */
+    .buscador {
+      margin: 26px auto 0;
+      max-width: 420px;
+    }
+    .buscador input {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: var(--fondo-tarjeta);
+      color: var(--texto);
+      font-size: 1rem;
+      outline: none;
+    }
+    .buscador input:focus { border-color: var(--acento); }
+
+    /* =====================================================
+       4) SECCIONES Y TARJETAS DE PRODUCTOS
+       ===================================================== */
+    main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+    .seccion { margin-bottom: 60px; scroll-margin-top: 110px; }
+
+    .seccion h2 {
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      border-left: 6px solid var(--acento);
+      padding-left: 12px;
+    }
+    .seccion .descripcion-seccion {
+      color: var(--texto-suave);
+      margin: 0 0 22px 18px;
+    }
+
+    /* Cuadrícula: se acomoda sola según el ancho de pantalla */
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .producto {
+      background: var(--fondo-tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .producto:hover { transform: translateY(-5px); border-color: var(--acento); }
+
+    /* Zona de la imagen (si no hay imagen, muestra un emoji de relleno) */
+    .producto .imagen {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #202028, #121216);
+    }
+    .producto .imagen img { width: 100%; height: 100%; object-fit: cover; }
+
+    .producto .info { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .producto .marca { font-size: 0.75rem; color: var(--acento); text-transform: uppercase; letter-spacing: 1px; }
+    .producto h3 { font-size: 1.1rem; }
+    .producto .desc { color: var(--texto-suave); font-size: 0.9rem; flex: 1; }
+    .producto .id-item { font-size: 0.7rem; color: #5d5d68; font-family: monospace; } /* muestra el ID (útil mientras desarrollas) */
+
+    .producto .pie { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+    .precio { font-size: 1.3rem; font-weight: 800; }
+
+    .btn-agregar {
+      background: var(--acento);
+      color: #000;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-agregar:hover { filter: brightness(1.1); }
+
+    .vacio { color: var(--texto-suave); text-align: center; padding: 40px; }
+
+    /* =====================================================
+       5) PANEL DEL CARRITO (se desliza desde la derecha)
+       ===================================================== */
+    .panel-carrito {
+      position: fixed;
+      top: 0; right: -420px;   /* escondido fuera de la pantalla */
+      width: 100%; max-width: 400px;
+      height: 100%;
+      background: var(--fondo-tarjeta);
+      border-left: 2px solid var(--acento);
+      z-index: 100;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s;
+    }
+    .panel-carrito.abierto { right: 0; } /* al agregar la clase "abierto" aparece */
+    .panel-carrito h2 { margin-bottom: 14px; text-transform: uppercase; }
+    #lista-carrito { flex: 1; overflow-y: auto; }
+
+    .linea-carrito {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--borde); gap: 8px;
+    }
+    .linea-carrito small { color: var(--texto-suave); display: block; }
+    .linea-carrito button {
+      background: var(--borde); color: var(--texto); border: none;
+      width: 26px; height: 26px; border-radius: 6px; cursor: pointer;
+    }
+
+    .total-carrito { font-size: 1.3rem; font-weight: 800; padding: 14px 0; }
+    .btn-cerrar { background: transparent; color: var(--texto-suave); border: 1px solid var(--borde); padding: 10px; border-radius: 8px; cursor: pointer; margin-top: 8px; }
+
+    footer { text-align: center; padding: 30px; color: var(--texto-suave); border-top: 1px solid var(--borde); }

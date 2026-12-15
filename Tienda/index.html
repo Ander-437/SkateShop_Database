@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOUR SKATE, YOUR SHOP</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+<!-- ================= CABECERA ================= -->
+    <header>
+    <div class="barra-superior">
+        <a href="#" class="logo" id="logo-tienda">YOUR SKATE, <span>YOUR SHOP</span></a>
+
+        <!-- El menú se genera automáticamente desde el catálogo (ver JavaScript) -->
+        <nav>
+        <ul id="menu-navegacion"></ul>
+        </nav>
+
+        <button class="btn-carrito" id="btn-abrir-carrito">🛒 Carrito (<span id="contador-carrito">0</span>)</button>
+    </div>
+    </header>
+
+    <!-- ================= PORTADA ================= -->
+    <section class="hero">
+        <h1>Your skate,<br><em>your shop</em></h1>
+        <p>Decks, trucks, ruedas, lijas y patinetas completas.</p>
+        <div class="buscador">
+            <input type="search" id="buscador" placeholder="Buscar productos...">
+        </div>
+    </section>
+
+    <!-- ================= CONTENIDO ================= -->
+    <!-- Aquí JavaScript dibuja todas las secciones y productos -->
+    <main id="contenedor-secciones">
+        
+    </main>
+
+    <!-- ================= PANEL DEL CARRITO ================= -->
+    <aside class="panel-carrito" id="panel-carrito">
+        <h2>Tu carrito</h2>
+        <div id="lista-carrito"></div>
+        <div class="total-carrito">Total: <span id="total-carrito">$0.00</span></div>
+        <button class="btn-agregar" id="btn-comprar">Finalizar compra</button>
+        <button class="btn-cerrar" id="btn-cerrar-carrito">Seguir comprando</button>
+    </aside>
+
+    <footer>© 2026 YOUR SKATE, YOUR SHOP</footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
